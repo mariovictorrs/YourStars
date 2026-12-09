@@ -25,6 +25,9 @@ function update() {
       height: fields.height.valueAsNumber,
       template: fields.template.value,
       title: fields.title.value,
+      subtitle: fields.subtitle.value.trim(),
+      showTimezone: fields.showTimezone.checked,
+      showCoordinates: fields.showCoordinates.checked,
       showConstellations: fields.constellations.checked
     });
     const url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }));

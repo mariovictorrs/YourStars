@@ -10,6 +10,8 @@ npm run dev
 
 Abra no navegador o endereço informado pelo Vite. Ajuste data, hora, fuso, coordenadas e formato; a pré-visualização é atualizada automaticamente. Escolha entre data por extenso, numérica ou original no pôster e baixe em SVG, PNG ou JPEG. Ao trocar de formato de pôster para wallpaper, as dimensões voltam ao padrão daquele formato.
 
+No pôster, é possível adicionar um subtítulo e escolher se o fuso e as coordenadas aparecem na imagem. Esses dados continuam sendo usados para calcular o céu mesmo quando estão ocultos.
+
 Para publicar, execute `npm run build` e hospede os arquivos da pasta `dist/` em qualquer servidor estático. O cálculo ocorre no navegador, sem backend. Para conferir a versão gerada localmente, use `npm run preview`.
 
 ## CLI

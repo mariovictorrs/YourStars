@@ -9,7 +9,8 @@ test('browser preview and download follow edits and reject invalid offsets', asy
     latitude: { valueAsNumber: -23.55 }, longitude: { valueAsNumber: -46.63 },
     width: { valueAsNumber: 1200, value: '1200' }, height: { valueAsNumber: 1600, value: '1600' },
     template: { value: 'poster', addEventListener: (type, fn) => on('template', type, fn) },
-    title: { value: 'São Paulo' }, dateFormat: { value: 'long' },
+    title: { value: 'São Paulo' }, subtitle: { value: '' }, dateFormat: { value: 'long' },
+    showTimezone: { checked: true }, showCoordinates: { checked: true },
     downloadFormat: { value: 'svg' }, constellations: { checked: true }
   };
   const form = { elements: fields, checkValidity: () => true, addEventListener: (type, fn) => on('form', type, fn) };
@@ -81,6 +82,19 @@ test('browser preview and download follow edits and reject invalid offsets', asy
     assert.equal(download.disabled, false);
     assert.equal(error.textContent, '');
     assert.match(await (await fetch(image.src)).text(), /12 de junho de 2024 às 21:00 \(UTC\)/);
+
+    fields.subtitle.value = 'Uma noite especial';
+    fields.showTimezone.checked = false;
+    fields.showCoordinates.checked = false;
+    listeners.get('form:input')();
+    await new Promise(resolve => setTimeout(resolve, 200));
+    const customized = await (await fetch(image.src)).text();
+    assert.match(customized, /Uma noite especial/);
+    assert.doesNotMatch(customized, /\(UTC\)|-23\.55°, -46\.63°/);
+    fields.downloadFormat.value = 'svg';
+    await listeners.get('download:click')();
+    assert.equal(await (await fetch(clicked.href)).text(), customized);
+    URL.revokeObjectURL(clicked.href);
 
     fields.template.value = 'wallpaper';
     listeners.get('template:change')();

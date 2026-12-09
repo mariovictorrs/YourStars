@@ -77,19 +77,19 @@ const escapeXml = text => String(text).replace(/[&<>"']/g, char => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;'
 })[char]);
 
-export function formatDateTime(value, format) {
+export function formatDateTime(value, format, showTimezone = true) {
   parseDateTime(value);
-  if (format === 'iso') return value;
-  if (format !== 'long' && format !== 'numeric') throw new Error('Formato de data inválido.');
   const [, local, zone] = /^(.*?)(Z|[+-]\d{2}:\d{2})$/.exec(value);
+  if (format === 'iso') return showTimezone ? value : local;
+  if (format !== 'long' && format !== 'numeric') throw new Error('Formato de data inválido.');
   const [date, time] = local.split('T');
   const [year, month, day] = date.split('-');
   const months = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
   const formattedDate = format === 'long' ? `${Number(day)} de ${months[Number(month) - 1]} de ${year}` : `${day}/${month}/${year}`;
-  return `${formattedDate} às ${time} (${zone === 'Z' ? 'UTC' : `UTC${zone}`})`;
+  return `${formattedDate} às ${time}${showTimezone ? ` (${zone === 'Z' ? 'UTC' : `UTC${zone}`})` : ''}`;
 }
 
-export function renderMap({ dateTime, dateFormat = 'iso', latitude, longitude, width, height, template, title, showConstellations }) {
+export function renderMap({ dateTime, dateFormat = 'iso', latitude, longitude, width, height, template, title, subtitle = '', showTimezone = true, showCoordinates = true, showConstellations }) {
   const date = parseDateTime(dateTime);
   const observer = new Astronomy.Observer(latitude, longitude, 0);
   const rotation = Astronomy.Rotation_EQJ_HOR(date, observer);
@@ -113,9 +113,10 @@ export function renderMap({ dateTime, dateFormat = 'iso', latitude, longitude, w
     ))
   ).join('\n') : '';
   const captions = template === 'poster' ? `
-  <text x="${cx}" y="${fmt(height * 0.80)}" font-size="${fmt(size * 0.044)}" font-weight="bold">${escapeXml(title)}</text>
-  <text x="${cx}" y="${fmt(height * 0.855)}" font-size="${fmt(size * 0.022)}">${escapeXml(formatDateTime(dateTime, dateFormat))}</text>
-  <text x="${cx}" y="${fmt(height * 0.89)}" font-size="${fmt(size * 0.019)}">${latitude}°, ${longitude}°</text>` : '';
+  <text x="${cx}" y="${fmt(height * (subtitle ? 0.78 : 0.80))}" font-size="${fmt(size * 0.044)}" font-weight="bold">${escapeXml(title)}</text>
+  ${subtitle ? `<text x="${cx}" y="${fmt(height * 0.815)}" font-size="${fmt(size * 0.022)}">${escapeXml(subtitle)}</text>` : ''}
+  <text x="${cx}" y="${fmt(height * 0.855)}" font-size="${fmt(size * 0.022)}">${escapeXml(formatDateTime(dateTime, dateFormat, showTimezone))}</text>
+  ${showCoordinates ? `<text x="${cx}" y="${fmt(height * 0.89)}" font-size="${fmt(size * 0.019)}">${latitude}°, ${longitude}°</text>` : ''}` : '';
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">
   <rect width="100%" height="100%" fill="#111827"/>

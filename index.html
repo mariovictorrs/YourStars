@@ -52,12 +52,23 @@
             <label class="field field-wide">Título do pôster
               <input name="title" type="text" value="São Paulo" maxlength="60">
             </label>
+            <label class="field field-wide">Subtítulo do pôster (opcional)
+              <input name="subtitle" type="text" maxlength="60" placeholder="Uma noite especial">
+            </label>
             <label class="field field-wide">Formato da data no pôster
               <select name="dateFormat">
                 <option value="long">Por extenso — 12 de junho de 2024</option>
                 <option value="numeric">Numérico — 12/06/2024</option>
                 <option value="iso">Original — 2024-06-12T21:00-03:00</option>
               </select>
+            </label>
+            <label class="check field-wide">
+              <input name="showTimezone" type="checkbox" checked>
+              <span>Mostrar fuso horário na data</span>
+            </label>
+            <label class="check field-wide">
+              <input name="showCoordinates" type="checkbox" checked>
+              <span>Mostrar coordenadas no pôster</span>
             </label>
             <label class="field">Largura (px)
               <input name="width" type="number" min="1" max="100000" step="1" value="1200" required>

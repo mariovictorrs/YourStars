@@ -25,8 +25,26 @@ test('formats the local date without shifting it across the UTC date boundary', 
   assert.equal(formatDateTime(date, 'numeric'), '12/06/2024 às 23:30 (UTC-03:00)');
   assert.equal(formatDateTime('2024-02-29T02:05Z', 'long'), '29 de fevereiro de 2024 às 02:05 (UTC)');
   assert.equal(formatDateTime(date, 'iso'), date);
+  assert.equal(formatDateTime(date, 'long', false), '12 de junho de 2024 às 23:30');
+  assert.equal(formatDateTime(date, 'numeric', false), '12/06/2024 às 23:30');
+  assert.equal(formatDateTime(date, 'iso', false), '2024-06-12T23:30');
+  assert.equal(formatDateTime('2024-02-29T02:05Z', 'iso', false), '2024-02-29T02:05');
   assert.throws(() => formatDateTime(date, 'invalid'));
   assert.match(renderMap({ ...options, dateTime: date, dateFormat: 'long' }), /12 de junho de 2024 às 23:30 \(UTC-03:00\)/);
+});
+
+test('poster captions can add a subtitle and hide timezone and coordinates without changing the sky', () => {
+  const normal = renderMap({ ...options, dateFormat: 'long' });
+  const customized = renderMap({
+    ...options, dateFormat: 'long', subtitle: 'Nossa noite & <estrelas>',
+    showTimezone: false, showCoordinates: false
+  });
+  assert.match(normal, /UTC-03:00/);
+  assert.match(normal, /-23\.55°, -46\.63°/);
+  assert.match(customized, /Nossa noite &amp; &lt;estrelas&gt;/);
+  assert.doesNotMatch(customized, /UTC-03:00|-23\.55°, -46\.63°/);
+  assert.match(customized, /12 de junho de 2024 às 21:00:00/);
+  assert.equal(customized.split('<g fill="#edf3fb"')[0], normal.split('<g fill="#edf3fb"')[0]);
 });
 
 test('horizontal projection puts north up, east left and the zenith in the center', () => {
