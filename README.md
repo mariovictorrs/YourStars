@@ -1,6 +1,9 @@
 # YourStars — POC
 
 Aplicação estática e CLI para gerar mapas estelares em SVG, inspiradas no visual do starBliss.
+
+> ⚠️ **Projeto _vibe coded_ e experimental.** Foi criado com assistência de IA, apenas como um experimento. Não é um produto: pode conter erros, e o código não passou por revisão rigorosa.
+
 Requer Node.js 20.19+ ou 22.12+ para desenvolvimento e geração.
 
 ```bash
@@ -32,4 +35,9 @@ Os tamanhos são dimensões em pixels; SVG é vetorial e pode ser redimensionado
 
 O mapa mostra o hemisfério acima de um horizonte ideal, com norte no topo e leste à esquerda, como visto olhando para o céu. A imagem é calculada mesmo durante o dia: não representa visibilidade real, nuvens ou poluição luminosa. Não inclui Lua ou planetas, refração atmosférica nem movimento próprio das estrelas; datas distantes da época do catálogo são menos precisas.
 
-As estrelas até magnitude 6 e as linhas das constelações vêm dos dados do [d3-celestial](https://github.com/ofrohn/d3-celestial), licença BSD-3-Clause, instalados com o pacote. A transformação para o céu local usa [Astronomy Engine](https://github.com/cosinekitty/astronomy), licença MIT.
+## Créditos
+
+- [d3-celestial](https://github.com/ofrohn/d3-celestial) (BSD-3-Clause): estrelas até magnitude 6 e linhas das constelações.
+- [Astronomy Engine](https://github.com/cosinekitty/astronomy) (MIT): transformação das coordenadas para o céu local.
+- [Vite](https://vite.dev) (MIT): servidor de desenvolvimento e build.
+- Visual inspirado no [starBliss](https://starbliss.com); sem afiliação.
