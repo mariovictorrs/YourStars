@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101622">
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="/src/web.css">
+    <title>YourStars — um céu para lembrar</title>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="YourStars, página inicial"><span aria-hidden="true">✦</span> yourstars</a>
+      <span class="topbar-note">UM CÉU SÓ SEU <span aria-hidden="true">✳</span></span>
+    </header>
+
+    <main class="workspace">
+      <section class="editor" aria-labelledby="page-title">
+        <div class="intro">
+          <p class="eyebrow"><span aria-hidden="true">✦</span> GUARDE UM MOMENTO</p>
+          <h1 id="page-title">Um céu para<br><em>lembrar.</em></h1>
+          <p>Transforme uma data especial em um mapa das estrelas daquele momento.</p>
+        </div>
+
+        <form id="map-form" novalidate>
+          <div class="section-heading"><span>01</span><h2>O momento</h2></div>
+          <div class="field-grid">
+            <label class="field field-wide">Data e hora locais
+              <input name="datetime" type="datetime-local" value="2024-06-12T21:00" required>
+            </label>
+            <label class="field field-wide">Fuso horário
+              <input name="offset" type="text" value="-03:00" placeholder="-03:00 ou Z" required>
+              <small>Informe o fuso válido no local e na data escolhidos.</small>
+            </label>
+            <label class="field">Latitude
+              <input name="latitude" type="number" min="-90" max="90" step="any" value="-23.55" required>
+            </label>
+            <label class="field">Longitude
+              <input name="longitude" type="number" min="-180" max="180" step="any" value="-46.63" required>
+            </label>
+            <p class="field-hint field-wide">Em graus decimais. Sul e oeste são negativos.</p>
+          </div>
+
+          <div class="section-heading"><span>02</span><h2>Seu mapa</h2></div>
+          <div class="field-grid">
+            <label class="field field-wide">Formato
+              <select name="template">
+                <option value="poster">Pôster</option>
+                <option value="wallpaper">Papel de parede</option>
+              </select>
+            </label>
+            <label class="field field-wide">Título do pôster
+              <input name="title" type="text" value="São Paulo" maxlength="60">
+            </label>
+            <label class="field field-wide">Formato da data no pôster
+              <select name="dateFormat">
+                <option value="long">Por extenso — 12 de junho de 2024</option>
+                <option value="numeric">Numérico — 12/06/2024</option>
+                <option value="iso">Original — 2024-06-12T21:00-03:00</option>
+              </select>
+            </label>
+            <label class="field">Largura (px)
+              <input name="width" type="number" min="1" max="100000" step="1" value="1200" required>
+            </label>
+            <label class="field">Altura (px)
+              <input name="height" type="number" min="1" max="100000" step="1" value="1600" required>
+            </label>
+            <label class="check field-wide">
+              <input name="constellations" type="checkbox" checked>
+              <span>Mostrar linhas das constelações</span>
+            </label>
+          </div>
+
+          <label class="field download-format">Formato do arquivo
+            <select name="downloadFormat">
+              <option value="svg">SVG — vetorial</option>
+              <option value="png">PNG — imagem</option>
+              <option value="jpeg">JPEG — imagem</option>
+            </select>
+          </label>
+          <p id="error" class="error" role="status" aria-live="polite"></p>
+          <button id="download" type="button" disabled><span aria-hidden="true">↓</span> Baixar mapa</button>
+          <p class="privacy-note">Seu mapa é gerado no navegador. Nenhum dado é enviado a um servidor.</p>
+        </form>
+      </section>
+
+      <section class="preview" aria-labelledby="preview-title">
+        <div class="preview-heading">
+          <div><p class="eyebrow">FEITO PARA VOCÊ</p><h2 id="preview-title">Seu céu, sua história.</h2></div>
+          <span class="preview-label"><span></span> PRÉ-VISUALIZAÇÃO</span>
+        </div>
+        <div class="preview-stage" id="preview-stage" aria-busy="true">
+          <img id="preview-image" alt="Pré-visualização do mapa estelar" hidden>
+          <p id="preview-placeholder">Preparando seu mapa...</p>
+        </div>
+        <div class="preview-footer"><span>✦ &nbsp; UM RETRATO DO CÉU</span><span>SVG VETORIAL · FEITO NO SEU NAVEGADOR</span></div>
+        <p class="disclaimer">O mapa mostra o céu calculado acima do horizonte, mesmo durante o dia. Não considera nuvens ou poluição luminosa.</p>
+      </section>
+    </main>
+    <script type="module" src="/src/web.js"></script>
+  </body>
+</html>
